@@ -1,62 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Daftar Siswa</title>
-    <style>
-        body {
-            font-family: sans-serif;
-            margin: 0;
-            padding: 20px;
-            background: #f5f5f5;
-        }
+@extends('layouts.app')
 
-        .layout {
-            max-width: 1000px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-        }
+@section('content')
+<style>
+    .students-layout {
+        max-width: 1100px;
+        margin: 0 auto; /* posisi horizontal tengah */
+        padding: 20px;
 
-        .container-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: space-between;
-        }
+        /* trik agar isi di tengah halaman */
+        display: flex;
+        justify-content: center; /* horizontal */
+        align-items: center;     /* vertikal */
+        min-height: 100vh;       /* setara tinggi layar penuh */
+        box-sizing: border-box;
+    }
 
-        .container-grid > div {
-            flex: 1 1 calc(50% - 20px);
-            box-sizing: border-box;
-        }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
 
-        @media (max-width: 768px) {
-            .container-grid > div {
-                flex: 1 1 100%;
-            }
+    @media (max-width: 768px) {
+        .grid {
+            grid-template-columns: 1fr;
         }
+    }
+</style>
 
-        h1 {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-    </style>
-</head>
-<body>
-    <div class="layout">
-        <div class="container-grid">
-            @foreach ($students as $siswa)
-                <div>
-                    <x-card 
-                        :nama="$siswa['nama']" 
-                        :username="$siswa['username']" 
-                        :foto="$siswa['foto']"
-                        :deskripsi="$siswa['deskripsi']"
-                    />
-                </div>
-            @endforeach
-        </div>
+<div class="students-layout">
+    <div class="grid">
+        @foreach ($students as $siswa)
+            <div>
+                <x-card 
+                    :nama="$siswa['nama']" 
+                    :username="$siswa['username']" 
+                    :foto="$siswa['foto']"
+                    :deskripsi="$siswa['deskripsi']"
+                />
+            </div>
+        @endforeach
     </div>
-</body>
-</html>
+</div>
+@endsection

@@ -1,64 +1,81 @@
+@props(['nama', 'username', 'foto', 'deskripsi', 'active' => false])
+
 <style>
-    /* Container utama */
-    .container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 300px; /* agar container penuh tinggi layar */
-        background-color: #f0f4f8;
-        padding: 20px;
-    }
-
-    /* Kartu */
-    .card {
+    /* card wrapper */
+    .student-card {
+        background: #ffffff;
+        border: 2px solid rgba(0,0,0,0.12);
+        border-radius: 14px;
+        padding: 18px 22px;
         display: flex;
         align-items: center;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        padding: 20px;
-        width: 100%;
-        max-width: 800px;
-        background-color: #98f6fbff;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        gap: 18px;
+        box-shadow: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        min-height: 120px;
     }
 
-    .card img {
-        width: 70px;
-        height: 70px;
+    /* highlight (active) */
+    .student-card.active {
+        border-color: #2f95ff;      /* biru tegas */
+        box-shadow: 0 6px 18px rgba(47,149,255,0.12);
+    }
+
+    /* image */
+    .student-card .avatar {
+        width: 64px;
+        height: 64px;
         border-radius: 50%;
-        margin-right: 20px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: #eee;
+        display: inline-block;
+    }
+    .student-card .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* menjaga proporsi */
+        display: block;
     }
 
-    .card-content {
-        flex-grow: 1;
+    /* content */
+    .student-card .info {
+        flex: 1 1 auto;
     }
-
-    .card-content h3 {
+    .student-card .info h3 {
+        margin: 0 0 4px 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: #111827;
+    }
+    .student-card .info .username {
+        display:block;
+        color: #9aa1a8;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+    .student-card .info p {
         margin: 0;
-        font-size: 22px;
+        color: #374151;
+        font-size: 14px;
     }
 
-    .card-content small {
-        color: gray;
+    /* small responsive tweak */
+    @media (max-width: 420px) {
+        .student-card { padding: 12px; gap: 12px; }
+        .student-card .avatar { width: 54px; height: 54px; }
     }
-
-    .card-content p {
-        margin-top: 8px;
-        color: #333;
-    }
-
-    .bg-1 { background-color: #ffffff; } /* pink muda */
 </style>
 
-<!-- Container utama -->
-<div class="container bg-1">
-    <div class="card">
-        <img src="{{ asset('anjing.jpg') }}" alt="Foto Siswa">
-        <div class="card-content">
-            <h3>{{ $nama }}</h3>
-            <small>{{ '@' . $username }}</small>
-            <p>{{ $deskripsi }}</p>
-        </div>
+<div class="student-card {{ $active ? 'active' : '' }}">
+    <div class="avatar">
+        {{-- $foto bisa berupa URL penuh (asset(...) atau url(...)) atau path relatif --}}
+        <img src="{{ $foto }}" alt="Foto {{ $nama }}">
+    </div>
+
+    <div class="info">
+        <h3>{{ $nama }}</h3>
+        <span class="username">{{ '@' . $username }}</span>
+        <p>{{ $deskripsi }}</p>
     </div>
 </div>
-
